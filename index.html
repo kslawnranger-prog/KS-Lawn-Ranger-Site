@@ -837,6 +837,7 @@ Professional Lawn Care & Landscaping Serving Manhattan, KS & Surrounding Areas
               <input class="border rounded-xl p-3" name="email" placeholder="Email" type="email" aria-label="Email" required />
               <input class="border rounded-xl p-3" name="phone" placeholder="Phone" aria-label="Phone (optional)" />
             </div>
+            <input class="border rounded-xl p-3" name="address" placeholder="Street address, city, ZIP" aria-label="Property Address" autocomplete="street-address" required />
 
             <fieldset class="grid gap-3" aria-describedby="servicesHelp">
               <legend class="font-semibold">Select Services</legend>
@@ -877,7 +878,7 @@ Professional Lawn Care & Landscaping Serving Manhattan, KS & Surrounding Areas
               <div id="servicesError" class="hidden text-sm text-red-600">Please select at least one service.</div>
             </fieldset>
 
-            <textarea class="border rounded-xl p-3 min-h-[120px]" name="details" placeholder="Project details, address, and ideal timing"></textarea>
+            <textarea class="border rounded-xl p-3 min-h-[120px]" name="details" placeholder="Project details and ideal timing"></textarea>
             <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
             <button type="submit" class="rounded-xl px-5 py-3 bg-[var(--brand)] text-white hover:bg-[var(--brand-dark)]">Send Message</button>
             <p id="formMsg" class="text-sm mt-1"></p>
@@ -1026,6 +1027,8 @@ Professional Lawn Care & Landscaping Serving Manhattan, KS & Surrounding Areas
         if (!hasAnyServiceSelected()) { servicesError.classList.remove('hidden'); servicesError.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } else { servicesError.classList.add('hidden'); }
         const email = form.querySelector('input[name="email"]');
         if (!email.checkValidity()) { msg.textContent = "Please enter a valid email."; msg.className = "text-sm mt-1 text-red-600"; email.focus(); return; }
+        const address = form.querySelector('input[name="address"]');
+        if (!address.value.trim()) { msg.textContent = "Please enter the property address."; msg.className = "text-sm mt-1 text-red-600"; address.focus(); return; }
         msg.textContent = "Sending…"; msg.className = "text-sm mt-1 text-gray-600";
         const endpoint = form.getAttribute('action') || "https://formspree.io/f/mrblvwde";
         try {
