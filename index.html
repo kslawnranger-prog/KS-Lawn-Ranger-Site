@@ -254,7 +254,7 @@
 
 
  <!-- Mobile Menu Overlay -->
-<div id="mobileMenu" class="hidden fixed inset-0 z-50 bg-black/40 lg:hidden" aria-hidden="true">
+<div id="mobileMenu" class="hidden fixed inset-0 z-[70] bg-black/40 lg:hidden" aria-hidden="true">
   <div class="absolute top-0 inset-x-0 bg-white shadow-lg ring-1 ring-black/5 rounded-b-2xl overflow-hidden">
     <div class="flex items-center justify-between px-4 py-3">
       <div class="font-semibold">Menu</div>
@@ -868,13 +868,13 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!hasAnyServiceSelected()) { servicesError.classList.remove('hidden'); servicesError.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } else { servicesError.classList.add('hidden'); }
         const name = form.querySelector('input[name="name"]');
         if (!name.value.trim()) { msg.textContent = "Please enter your full name."; msg.className = "text-sm mt-1 text-red-600"; name.focus(); msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         const email = form.querySelector('input[name="email"]');
         if (!email.checkValidity()) { msg.textContent = "Please enter a valid email."; msg.className = "text-sm mt-1 text-red-600"; email.focus(); return; }
         const address = form.querySelector('input[name="address"]');
         if (!address.value.trim()) { msg.textContent = "Please enter the property address."; msg.className = "text-sm mt-1 text-red-600"; address.focus(); msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        if (!hasAnyServiceSelected()) { servicesError.classList.remove('hidden'); servicesError.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } else { servicesError.classList.add('hidden'); }
         msg.textContent = "Sending…"; msg.className = "text-sm mt-1 text-gray-600";
         const endpoint = form.getAttribute('action') || "https://formspree.io/f/mrblvwde";
         try {
