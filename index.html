@@ -45,6 +45,9 @@
     html { scroll-behavior: smooth; }
     body { color: var(--ink); }
     section { scroll-margin-top: 100px; }
+    @media (max-width: 767px) {
+      section, a, button, input, textarea, label { scroll-margin-bottom: 6.5rem; }
+    }
     .shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,.08); }
 
     /* Before/After slider */
@@ -140,7 +143,7 @@
   }
   </script>
 </head>
-<body class="bg-gray-50">
+<body class="bg-gray-50 pb-24 md:pb-0">
   <!-- Top seasonal promo -->
   <div class="w-full bg-[var(--brand)] text-white text-sm py-2 text-center">Snow Removal &amp; Ice Management — Request a Winter Quote • (913) 221-7981</div>
 
