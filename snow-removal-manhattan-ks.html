@@ -13,10 +13,23 @@
   <meta property="og:description" content="Snow removal + ice control in Manhattan, KS. Fast response and clear communication. Free estimates." />
   <meta property="og:image" content="https://kslawnranger.com/images/snow-removal.jpg" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Snow Removal in Manhattan, KS | KS Lawn Ranger" />
+  <meta name="twitter:description" content="Snow removal + ice control in Manhattan, KS. Fast response and clear communication. Free estimates." />
+  <meta name="twitter:image" content="https://kslawnranger.com/images/snow-removal.jpg" />
   <meta property="og:url" content="https://kslawnranger.com/snow-removal-manhattan-ks.html" />
 
-  <link rel="icon" href="images/logo-centered.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="images/logo-centered.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G26464Y3JF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-G26464Y3JF');
+  </script>
 
   <style>
     :root { --brand:#0f766e; --brand-dark:#115e59; --accent:#7b1c2d; --ink:#101827; }
@@ -47,7 +60,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-4 h-16 md:h-[4.5rem]">
         <a href="/" class="flex items-center shrink-0" aria-label="KS Lawn Ranger home">
-          <img src="images/logo-centered.png" alt="KS Lawn Ranger LLC logo" class="block h-11 md:h-12 w-auto object-contain" />
+          <img decoding="async" loading="eager" src="images/logo-centered.png" alt="KS Lawn Ranger LLC logo" class="block h-11 md:h-12 w-auto object-contain" width="300" height="194" />
         </a>
         <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
           <a href="/#services" class="hover:text-[var(--brand)]">Services</a>
@@ -82,7 +95,7 @@
 
       <div class="relative">
         <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-soft ring-1 ring-black/5">
-          <img src="images/snow-removal.jpg" alt="Snow removal service in Manhattan, KS" class="w-full h-full object-cover" loading="eager" />
+          <img loading="eager" fetchpriority="high" src="images/snow-removal.jpg" alt="Snow removal service in Manhattan, KS" class="w-full h-full object-cover" width="900" height="1200" />
         </div>
       </div>
     </div>
