@@ -1064,6 +1064,9 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
       function hasAnyServiceSelected() { return !!form.querySelector('input[name="services"]:checked'); }
       const snowService = form.querySelector('input[name="services"][value="snow"]');
       if (new URLSearchParams(window.location.search).get('service') === 'snow' && snowService) snowService.checked = true;
+      form.querySelector('input[name="address"]')?.addEventListener('input', () => {
+        if (msg.textContent === "Please enter the property address.") { msg.textContent = ""; msg.className = "text-sm mt-1"; }
+      });
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -1071,7 +1074,7 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
         const email = form.querySelector('input[name="email"]');
         if (!email.checkValidity()) { msg.textContent = "Please enter a valid email."; msg.className = "text-sm mt-1 text-red-600"; email.focus(); return; }
         const address = form.querySelector('input[name="address"]');
-        if (!address.value.trim()) { msg.textContent = "Please enter the property address."; msg.className = "text-sm mt-1 text-red-600"; address.focus(); return; }
+        if (!address.value.trim()) { msg.textContent = "Please enter the property address."; msg.className = "text-sm mt-1 text-red-600"; address.focus(); msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
         msg.textContent = "Sending…"; msg.className = "text-sm mt-1 text-gray-600";
         const endpoint = form.getAttribute('action') || "https://formspree.io/f/mrblvwde";
         try {
