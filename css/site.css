@@ -191,7 +191,7 @@ p { margin: 0 0 1rem; }
 }
 .review-card .stars { color: #b45309; letter-spacing: 0.08em; font-weight: 800; }
 .review-card blockquote { margin: 0; color: #3d3436; line-height: 1.6; }
-.review-card .who { font-weight: 800; }
+.review-card .who { font-weight: 800; margin-top: auto; }
 .review-card .when { color: var(--muted); font-size: 0.88rem; }
 .review-links {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1.2rem;
@@ -283,8 +283,9 @@ details.faq p { margin: 0.7rem 0 0; color: var(--muted); }
 }
 .town-list a:hover { border-color: #d7b7bd; background: #fff; color: var(--maroon); }
 .map-frame {
-  min-height: 340px; border: 0; width: 100%; height: 100%; border-radius: 1.1rem;
+  display: block; min-height: 400px; border: 0; width: 100%; height: 100%; border-radius: 1.1rem;
 }
+#contact, #quote { scroll-margin-top: 6.5rem; }
 
 .process { display: grid; gap: 0.8rem; }
 .process div {
@@ -296,10 +297,14 @@ details.faq p { margin: 0.7rem 0 0; color: var(--muted); }
 .contact-meta { display: grid; gap: 0.55rem; }
 .contact-meta a { font-weight: 700; text-decoration: none; }
 form.quote { display: grid; gap: 0.8rem; }
-form.quote input:not([type="checkbox"]):not([type="hidden"]),
+form.quote input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 form.quote textarea, form.quote select {
   width: 100%; border: 1px solid #d9cccf; border-radius: 0.85rem; padding: 0.8rem 0.9rem;
-  font: inherit; background: #fff;
+  font: inherit; background: #fff; min-height: 3rem;
+}
+form.quote input[type="radio"] {
+  width: 1.05rem; height: 1.05rem; margin: 0; padding: 0; flex: none;
+  accent-color: var(--maroon);
 }
 form.quote input[type="checkbox"] {
   width: 1.05rem; height: 1.05rem; margin: 0.15rem 0 0; padding: 0; flex: none;
@@ -315,7 +320,7 @@ label.check span { line-height: 1.35; }
 .field label, .choice-label { font-weight: 700; font-size: 0.92rem; }
 .field .hint, .form-note { color: var(--muted); font-size: 0.88rem; margin: 0; }
 .choice-row { display: flex; flex-wrap: wrap; gap: 0.7rem 1.1rem; }
-.choice-row label { display: flex; gap: 0.45rem; align-items: center; font-weight: 650; }
+.choice-row label { display: inline-flex; gap: 0.45rem; align-items: center; font-weight: 650; white-space: nowrap; }
 .contact-pair { display: grid; gap: 0.8rem; }
 .form-msg { min-height: 1.2rem; font-size: 0.92rem; }
 .hidden { display: none !important; }
@@ -424,10 +429,12 @@ label.check span { line-height: 1.35; }
   .header-actions .btn-ghost { display: none; }
   .section-head { flex-direction: column; align-items: start; }
   .logo img { height: 2.7rem; max-width: 11.5rem; }
-  .hero { padding: 1.35rem 0 1.8rem; }
-  .hero h1 { font-size: 1.72rem; }
-  .lede { font-size: 1.02rem; }
-  .hero-photo { aspect-ratio: 16 / 10; }
+  .hero { padding: 1.05rem 0 1.4rem; }
+  .hero h1 { font-size: 1.58rem; }
+  .lede { font-size: 1rem; }
+  .hero .lede + .lede { display: none; }
+  .hero-photo { aspect-ratio: 16 / 10; margin-top: 0.2rem; }
+  .hero-grid { gap: 1rem; }
   .back-top { display: none !important; }
   .topbar { font-size: 0.86rem; padding: 0.5rem 0.7rem; }
 }
