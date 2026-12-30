@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /preview-v2/
+Disallow: /preview-v3/
 
 Sitemap: https://kslawnranger.com/sitemap.xml
