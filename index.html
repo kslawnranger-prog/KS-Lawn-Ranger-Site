@@ -45,6 +45,8 @@
       --brand: #0f766e;    /* emerald-700 */
       --brand-dark: #115e59; /* emerald-800 */
       --accent: #7b1c2d;   /* maroon */
+      --maroon: #560B16;
+      --maroon-dark: #3f0810;
       --ink: #101827;
       --ring: #e5e7eb;
     }
@@ -80,6 +82,110 @@
     #backToTop.show{ opacity:1; pointer-events:auto; }
 .no-scrollbar::-webkit-scrollbar { display:none; }
 .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+    /* Unified Google + Facebook reviews */
+    .reviews-shell {
+      background: #fff; border-radius: 1.25rem; border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08); overflow: hidden;
+    }
+    .reviews-summary {
+      display: flex; flex-direction: column; gap: 1rem;
+      padding: 1.1rem 1.15rem 1.15rem; background: linear-gradient(180deg, #fff 0%, #f8faf9 100%);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .reviews-summary-stats {
+      display: flex; flex-direction: column; align-items: flex-start; gap: .2rem;
+      font-size: .95rem; font-weight: 700; color: #111827;
+    }
+    .reviews-summary-stats a { color: inherit; }
+    .reviews-summary-stats a:hover { text-decoration: underline; }
+    .reviews-stat-google { color: #0f766e; }
+    .reviews-stat-facebook { color: var(--maroon); }
+    .reviews-stat-sep { display: none; color: #9ca3af; font-weight: 600; }
+    .reviews-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+      background: #f3f4f6; padding: .3rem; border-radius: .9rem;
+    }
+    .reviews-tab {
+      border: 0; background: transparent; color: #374151; font-weight: 700;
+      border-radius: .7rem; padding: .7rem .8rem; cursor: pointer; font-size: .95rem;
+    }
+    .reviews-tab[aria-selected="true"] {
+      background: #fff; color: #111827; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    .reviews-tab[data-platform="facebook"][aria-selected="true"] { color: var(--maroon); }
+    .reviews-tab[data-platform="google"][aria-selected="true"] { color: #0f766e; }
+    .reviews-panels { position: relative; overflow: hidden; }
+    .review-panel { width: 100%; padding: 1.1rem 1.15rem 1.25rem; }
+    .review-panel:not(.is-active) {
+      position: absolute; top: 0; left: 0; width: 100%;
+      opacity: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .review-panel.is-active { position: relative; opacity: 1; z-index: 1; }
+    .reviews-panel-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.25rem;
+      margin-top: 1.1rem;
+    }
+    .fb-review-grid {
+      display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; padding: .15rem .15rem .85rem;
+      scrollbar-width: thin; align-items: stretch;
+    }
+    .fb-review-card {
+      flex: 0 0 100%; scroll-snap-align: start;
+      background: #fff; border-radius: 1rem; padding: 1.15rem 1.2rem 1.2rem;
+      border: 1px solid #f3e8ea; box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      display: flex; flex-direction: column; min-height: 100%;
+    }
+    .fb-review-card .fb-avatar {
+      width: 2.4rem; height: 2.4rem; border-radius: 9999px;
+      background: #f8eef0; color: var(--maroon); font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: .85rem; flex: none;
+    }
+    .fb-quote {
+      margin-top: .85rem; color: #374151; font-size: .95rem; line-height: 1.6;
+      display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .fb-review-card.is-expanded .fb-quote {
+      display: block; -webkit-line-clamp: unset; overflow: visible;
+    }
+    .fb-more {
+      margin-top: .7rem; align-self: flex-start; color: var(--maroon);
+      font-size: .85rem; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer;
+    }
+    .fb-more:hover { text-decoration: underline; }
+    .fb-nav { display: flex; justify-content: center; gap: .6rem; margin-top: .35rem; }
+    .fb-nav button {
+      width: 2.4rem; height: 2.4rem; border-radius: 9999px; border: 1px solid #e5e7eb;
+      background: #fff; color: var(--maroon); font-size: 1.1rem; cursor: pointer;
+    }
+    .fb-nav button:hover { background: #f8eef0; }
+    @media (min-width: 768px) {
+      .reviews-summary {
+        flex-direction: row; align-items: center; justify-content: space-between;
+        padding: 1.15rem 1.35rem;
+      }
+      .reviews-summary-stats { flex-direction: row; align-items: center; gap: .55rem .85rem; }
+      .reviews-stat-sep { display: inline; }
+      .reviews-tabs { min-width: 22rem; }
+      .review-panel { padding: 1.25rem 1.35rem 1.4rem; }
+      .fb-review-grid {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible; padding: 0;
+      }
+      .fb-review-card { flex: none; }
+      .fb-nav { display: none; }
+    }
+    @media (min-width: 1024px) {
+      .fb-review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+      .fb-review-grid { align-items: flex-start; }
+      .fb-nav { margin: .85rem 0 1.5rem; }
+      #reviews { padding-bottom: 7.5rem; }
+      .reviews-tab { font-size: .88rem; padding: .7rem .45rem; white-space: nowrap; }
+    }
 </style>
   <link rel="preload" as="image" href="images/snow-removal.jpg">
 
@@ -322,12 +428,12 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
   </div>
 
   <!-- Trust Strip -->
-  <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm text-gray-700 font-medium">
+  <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm text-gray-700 font-medium">
     <div>⭐ 5-Star Local Service</div>
     <div>✔ Fully Insured</div>
     <div>✔ Owner-Operated</div>
-    <div>✔ Serving Manhattan • Alma • Wamego • St. George</div>
   </div>
+  <div class="mt-3 text-sm text-gray-700 font-medium leading-relaxed">✔ Serving Manhattan • Alma • Wamego • St. George • Junction City • Ogden</div>
 
 </div>
 
@@ -593,12 +699,129 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-end justify-between mb-6">
         <h2 class="text-3xl md:text-4xl font-bold">Client Testimonials</h2>
-        <a href="https://g.page/r/CQ3hgayPFJW2EBM/review" target="_blank" rel="noopener nofollow" class="text-sm text-[var(--brand)] hover:underline">Leave a Google review →</a>
       </div>
-      <script src="https://elfsightcdn.com/platform.js" async></script>
-      <div class="elfsight-app-6adc10db-b8aa-48f7-aa11-0d204f5268b9" data-elfsight-app-lazy></div>
-      <div class="text-center mt-6">
-        <a href="https://g.page/r/CQ3hgayPFJW2EBM/review" target="_blank" rel="noopener nofollow" class="inline-block px-5 py-3 rounded-xl bg-[var(--brand)] text-white hover:bg-[var(--brand-dark)]">Leave a Google review</a>
+
+      <div class="reviews-shell">
+        <div class="reviews-summary">
+          <div class="reviews-summary-stats" aria-label="Review ratings on Google and Facebook">
+            <a class="reviews-stat-google" href="https://g.page/r/CQ3hgayPFJW2EBM/review" target="_blank" rel="noopener nofollow">Google 5.0★</a>
+            <span class="reviews-stat-sep" aria-hidden="true">+</span>
+            <a class="reviews-stat-facebook" href="https://www.facebook.com/people/KS-Lawn-Ranger-LLC/100087709729478/?sk=reviews" target="_blank" rel="noopener noreferrer">Facebook 100% Recommend · 7 Reviews</a>
+          </div>
+          <div class="reviews-tabs" role="tablist" aria-label="Review platforms">
+            <button type="button" class="reviews-tab" role="tab" id="tab-google" data-platform="google" aria-selected="true" aria-controls="panel-google">Google Reviews</button>
+            <button type="button" class="reviews-tab" role="tab" id="tab-facebook" data-platform="facebook" aria-selected="false" aria-controls="panel-facebook" tabindex="-1">Facebook Reviews</button>
+          </div>
+        </div>
+
+        <div class="reviews-panels">
+          <div id="panel-google" class="review-panel is-active" role="tabpanel" aria-labelledby="tab-google" aria-hidden="false">
+            <script src="https://elfsightcdn.com/platform.js" async></script>
+            <div class="elfsight-app-6adc10db-b8aa-48f7-aa11-0d204f5268b9" data-elfsight-app-lazy></div>
+            <div class="reviews-panel-links">
+              <a href="https://g.page/r/CQ3hgayPFJW2EBM/review" target="_blank" rel="noopener nofollow" class="inline-block px-5 py-3 rounded-xl bg-[var(--brand)] text-white hover:bg-[var(--brand-dark)]">Leave a Google review</a>
+              <a href="https://g.page/r/CQ3hgayPFJW2EBM/review" target="_blank" rel="noopener nofollow" class="text-sm text-[var(--brand)] hover:underline self-center">View Google reviews →</a>
+            </div>
+          </div>
+
+          <div id="panel-facebook" class="review-panel" role="tabpanel" aria-labelledby="tab-facebook" aria-hidden="true">
+            <div class="fb-review-grid" id="fbReviewGrid" tabindex="0" aria-label="Facebook customer reviews">
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">TP</span>
+              <div>
+                <div class="font-semibold">Tanya Posillico-Alfaro</div>
+                <div class="text-xs text-gray-500 mt-0.5">March 31, 2025 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">They did a great job with our leaf cleanup. Definitely will be using them again. 10/10 recommend. I never write reviews so he must be great!!!</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">SM</span>
+              <div>
+                <div class="font-semibold">Sara Marie</div>
+                <div class="text-xs text-gray-500 mt-0.5">May 22, 2024 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">this guy is incredible! This guy was able to clear leaves, trim all overgrowth from fences and mow and trim down bushes in front and backyard. what's normally a 3 man job was done by just one in just one day. Best lawn service in Manhattan. would recommend to everyone and anyone. such a kind person as well. ☺️</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">NF</span>
+              <div>
+                <div class="font-semibold">Nora Frost</div>
+                <div class="text-xs text-gray-500 mt-0.5">January 4, 2024 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">The KS Lawn Ranger performed an exceptional job in efficiently removing the leaves from both the front and backyard of my residence. Despite the overwhelming amount of leaves, they successfully completed the task in a timely manner, working alone. I appreciated their professionalism and kindness throughout the process. As a result, my backyard now appears splendid, enabling me to fully relish the limited sunlight available. I extend my heartfelt appreciation for their outstanding work.</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">EM</span>
+              <div>
+                <div class="font-semibold">Elaine McKale</div>
+                <div class="text-xs text-gray-500 mt-0.5">May 23, 2023 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">KS Lawn Ranger cleaned my HOA area and mowed the HOA grass. Very pleased and happy with the work. I will be contacting this business again! Thank you, Kohlton</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">JL</span>
+              <div>
+                <div class="font-semibold">Jack W Lindquist</div>
+                <div class="text-xs text-gray-500 mt-0.5">May 19, 2023 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">For special landscape projects like weeding, mulching, plant/shrub removal and replacement, the KS Lawn Ranger is highly recommended. The owner is professional, thorough, knowledgeable and fair priced…but above all, Kohlton is former 4-Her that has a great service/ work ethic.</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">LM</span>
+              <div>
+                <div class="font-semibold">Lesley Michelle</div>
+                <div class="text-xs text-gray-500 mt-0.5">May 16, 2023 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">KS Lawn Ranger LLC came out and pulled an entire backyard full of weeds for us…about 12 large yard bags worth, and did an excellent job! From the very beginning when we reached out to discuss the job all the way up through coordination, he was extremely timely in his communication, very polite and exceeded our expectations. The rain prevented him from being able to start right away but he continued to reach out without us having to reach out first. He was very professional and we couldn’t have asked for better service. We just moved back to the area and will be using him for all of our future landscaping needs. Thank you for all your help!</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+
+          <article class="fb-review-card">
+            <div class="flex items-start gap-3">
+              <span class="fb-avatar" aria-hidden="true">JW</span>
+              <div>
+                <div class="font-semibold">Jan Woods</div>
+                <div class="text-xs text-gray-500 mt-0.5">May 1, 2023 · Recommends</div>
+              </div>
+            </div>
+            <blockquote class="fb-quote">I had a Kansas Lawn Ranger redo my front landscape. Kholton was great to work with. He got my job done very timely, very professional and I am very pleased with the work he did. I would rate him a five out of five!</blockquote>
+            <button type="button" class="fb-more" hidden>Read full review</button>
+          </article>
+        </div>
+
+            <div class="fb-nav" aria-label="Facebook review carousel controls">
+              <button type="button" id="fbPrev" aria-label="Previous Facebook review">‹</button>
+              <button type="button" id="fbNext" aria-label="Next Facebook review">›</button>
+            </div>
+
+            <div class="reviews-panel-links">
+              <a href="https://www.facebook.com/people/KS-Lawn-Ranger-LLC/100087709729478/?sk=reviews" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-3 rounded-xl text-white hover:opacity-95" style="background:var(--maroon)">View Facebook reviews</a>
+              <a href="https://www.facebook.com/people/KS-Lawn-Ranger-LLC/100087709729478/?sk=reviews" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold hover:underline self-center" style="color:var(--maroon)">See all Facebook reviews →</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -884,6 +1107,82 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
           form.submit();
         } catch (_) { form.submit(); }
       });
+    })();
+
+    // Unified reviews tabs + Facebook quote clamping
+    (function(){
+      const tabs = [...document.querySelectorAll('.reviews-tab')];
+      const panels = {
+        google: document.getElementById('panel-google'),
+        facebook: document.getElementById('panel-facebook')
+      };
+      const grid = document.getElementById('fbReviewGrid');
+      const cards = grid ? [...grid.querySelectorAll('.fb-review-card')] : [];
+
+      function refreshClamps(){
+        cards.forEach(card => {
+          const quote = card.querySelector('.fb-quote');
+          const btn = card.querySelector('.fb-more');
+          if (!quote || !btn) return;
+          if (card.classList.contains('is-expanded')) {
+            btn.hidden = false;
+            btn.textContent = 'Show less';
+            return;
+          }
+          btn.textContent = 'Read full review';
+          btn.hidden = quote.scrollHeight <= quote.clientHeight + 2;
+        });
+      }
+
+      function activateTab(platform){
+        tabs.forEach(tab => {
+          const selected = tab.dataset.platform === platform;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.tabIndex = selected ? 0 : -1;
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+          if (!panel) return;
+          const active = key === platform;
+          panel.classList.toggle('is-active', active);
+          panel.setAttribute('aria-hidden', active ? 'false' : 'true');
+        });
+        if (platform === 'facebook') {
+          requestAnimationFrame(refreshClamps);
+        } else {
+          // Keep Elfsight mounted and ask it to remeasure after the Google panel is shown again.
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => activateTab(tab.dataset.platform));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const next = tab.dataset.platform === 'google' ? 'facebook' : 'google';
+          activateTab(next);
+          document.getElementById(next === 'google' ? 'tab-google' : 'tab-facebook')?.focus();
+        });
+      });
+
+      cards.forEach(card => {
+        const btn = card.querySelector('.fb-more');
+        btn?.addEventListener('click', () => {
+          card.classList.toggle('is-expanded');
+          refreshClamps();
+        });
+      });
+      window.addEventListener('resize', refreshClamps);
+
+      const prev = document.getElementById('fbPrev');
+      const next = document.getElementById('fbNext');
+      function scrollByCard(dir){
+        const card = grid?.querySelector('.fb-review-card');
+        const amount = card ? card.getBoundingClientRect().width + 16 : 300;
+        grid?.scrollBy({ left: dir * amount, behavior: 'smooth' });
+      }
+      prev?.addEventListener('click', () => scrollByCard(-1));
+      next?.addEventListener('click', () => scrollByCard(1));
     })();
 
     // Footer year
