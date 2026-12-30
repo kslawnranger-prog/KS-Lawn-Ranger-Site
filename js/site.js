@@ -13,9 +13,38 @@
     if (href.indexOf("sms:") === 0) track("text_message_click");
   });
 
+  var SERVICE_ALIASES = {
+    snow: "snow",
+    mowing: "mowing",
+    mow: "mowing",
+    landscaping: "landscaping",
+    landscape: "landscaping",
+    cleanup: "cleanup_spring",
+    cleanup_spring: "cleanup_spring",
+    spring: "cleanup_spring",
+    cleanup_fall: "cleanup_fall",
+    fall: "cleanup_fall",
+    aeration: "aeration",
+    overseeding: "overseeding",
+    trimming: "trimming",
+    fertilization: "fertilization",
+    commercial: "commercial",
+    mulch_rock: "mulch_rock",
+    sod: "sod"
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
+
+    if (/thank-you\.html$/i.test(window.location.pathname)) {
+      try {
+        if (sessionStorage.getItem("kslr_lead") === "1") {
+          track("generate_lead");
+          sessionStorage.removeItem("kslr_lead");
+        }
+      } catch (_) {}
+    }
 
     var backBtn = document.getElementById("backToTop");
     function onScrollUI() {
@@ -120,12 +149,23 @@
       });
     }
 
+    var galleryGrid = document.getElementById("galleryGrid");
+    var galleryMore = document.getElementById("galleryMore");
+    if (galleryGrid && galleryMore) {
+      galleryMore.addEventListener("click", function () {
+        var expanded = galleryGrid.classList.toggle("is-expanded");
+        galleryMore.textContent = expanded ? "Show Fewer Photos" : "Show More Photos";
+        galleryMore.setAttribute("aria-expanded", expanded ? "true" : "false");
+      });
+    }
+
     var form = document.getElementById("contactForm");
     if (form) {
       var msg = document.getElementById("formMsg");
       var other = document.getElementById("service_other");
       var otherWrap = document.getElementById("otherWrap");
       var servicesError = document.getElementById("servicesError");
+      var submittedOk = false;
       other &&
         other.addEventListener("change", function () {
           otherWrap.classList.toggle("hidden", !other.checked);
@@ -133,17 +173,37 @@
       function hasAnyServiceSelected() {
         return !!form.querySelector('input[name="services"]:checked');
       }
-      var snowService = form.querySelector('input[name="services"][value="snow"]');
-      if (new URLSearchParams(window.location.search).get("service") === "snow" && snowService) {
-        snowService.checked = true;
+      function applyQueryPrefill() {
+        var params = new URLSearchParams(window.location.search);
+        var service = (params.get("service") || "").toLowerCase();
+        var mapped = SERVICE_ALIASES[service];
+        if (mapped) {
+          var box = form.querySelector('input[name="services"][value="' + mapped + '"]');
+          if (box) box.checked = true;
+        }
+        var town = (params.get("town") || "").toLowerCase();
+        var townField = form.querySelector('[name="town"]');
+        if (town && townField) {
+          var options = Array.prototype.slice.call(townField.options || []);
+          var match = options.find(function (opt) {
+            return opt.value.toLowerCase() === town || opt.textContent.toLowerCase().indexOf(town) !== -1;
+          });
+          if (match) townField.value = match.value;
+        }
+        if (service === "commercial") {
+          var commercialType = form.querySelector('input[name="property_type"][value="Commercial / HOA"]');
+          if (commercialType) commercialType.checked = true;
+        }
       }
+      applyQueryPrefill();
+
       function showFormError(text, field) {
         msg.textContent = text;
         msg.style.color = "#b91c1c";
         if (field) field.focus();
         msg.scrollIntoView({ behavior: "smooth", block: "center" });
       }
-      form.querySelectorAll("input, textarea").forEach(function (field) {
+      form.querySelectorAll("input, textarea, select").forEach(function (field) {
         field.addEventListener("input", function () {
           if (msg.textContent) msg.textContent = "";
         });
@@ -155,19 +215,32 @@
       });
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
+        if (submittedOk) return;
         var name = form.querySelector('input[name="name"]');
         if (!name.value.trim()) {
           showFormError("Please enter your full name.", name);
           return;
         }
         var email = form.querySelector('input[name="email"]');
-        if (!email.checkValidity()) {
-          showFormError("Please enter a valid email.", email);
+        var phone = form.querySelector('input[name="phone"]');
+        var emailVal = (email.value || "").trim();
+        var phoneVal = (phone.value || "").trim();
+        if (!emailVal && !phoneVal) {
+          showFormError("Please enter a phone number or an email so we can reach you.", phone);
+          return;
+        }
+        if (emailVal && !email.checkValidity()) {
+          showFormError("Please enter a valid email, or leave email blank and use a phone number.", email);
           return;
         }
         var address = form.querySelector('input[name="address"]');
         if (!address.value.trim()) {
           showFormError("Please enter the property address.", address);
+          return;
+        }
+        var propertyType = form.querySelector('input[name="property_type"]:checked');
+        if (!propertyType) {
+          showFormError("Please choose Residential or Commercial / HOA.", form.querySelector('input[name="property_type"]'));
           return;
         }
         if (!hasAnyServiceSelected()) {
@@ -179,6 +252,8 @@
         servicesError.classList.add("hidden");
         msg.textContent = "Sending…";
         msg.style.color = "#5d534f";
+        var submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
         var endpoint = form.getAttribute("action") || "https://formspree.io/f/mrblvwde";
         try {
           var res = await fetch(endpoint, {
@@ -193,80 +268,18 @@
             if (js && (js.ok === true || js.success === true)) ok = true;
           } catch (_) {}
           if (ok) {
-            window.location.href = form.querySelector('input[name="_redirect"]').value || "/thank-you.html";
+            submittedOk = true;
+            try { sessionStorage.setItem("kslr_lead", "1"); } catch (_) {}
+            window.location.href = "https://kslawnranger.com/thank-you.html";
             return;
           }
+          try { sessionStorage.setItem("kslr_lead", "1"); } catch (_) {}
           form.submit();
         } catch (_) {
+          try { sessionStorage.setItem("kslr_lead", "1"); } catch (_) {}
           form.submit();
         }
       });
-    }
-
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".reviews-tab"));
-    if (tabs.length) {
-      var panels = {
-        google: document.getElementById("panel-google"),
-        facebook: document.getElementById("panel-facebook"),
-      };
-      var grid = document.getElementById("fbReviewGrid");
-      var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll(".fb-review-card")) : [];
-
-      function refreshClamps() {
-        cards.forEach(function (card) {
-          var quote = card.querySelector(".fb-quote");
-          var btn = card.querySelector(".fb-more");
-          if (!quote || !btn) return;
-          if (card.classList.contains("is-expanded")) {
-            btn.hidden = false;
-            btn.textContent = "Show less";
-            return;
-          }
-          btn.textContent = "Read full review";
-          btn.hidden = quote.scrollHeight <= quote.clientHeight + 2;
-        });
-      }
-
-      function activateTab(platform) {
-        tabs.forEach(function (tab) {
-          var selected = tab.dataset.platform === platform;
-          tab.setAttribute("aria-selected", selected ? "true" : "false");
-          tab.tabIndex = selected ? 0 : -1;
-        });
-        Object.keys(panels).forEach(function (key) {
-          var panel = panels[key];
-          if (!panel) return;
-          var active = key === platform;
-          panel.classList.toggle("is-active", active);
-          panel.setAttribute("aria-hidden", active ? "false" : "true");
-        });
-        if (platform === "facebook") requestAnimationFrame(refreshClamps);
-        else requestAnimationFrame(function () { window.dispatchEvent(new Event("resize")); });
-      }
-
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          activateTab(tab.dataset.platform);
-        });
-      });
-      cards.forEach(function (card) {
-        var btn = card.querySelector(".fb-more");
-        btn &&
-          btn.addEventListener("click", function () {
-            card.classList.toggle("is-expanded");
-            refreshClamps();
-          });
-      });
-      window.addEventListener("resize", refreshClamps);
-      var prev = document.getElementById("fbPrev");
-      var next = document.getElementById("fbNext");
-      function scrollByCard(dir) {
-        var card = grid && grid.querySelector(".fb-review-card");
-        var amount = card ? card.getBoundingClientRect().width + 16 : 300;
-        grid && grid.scrollBy({ left: dir * amount, behavior: "smooth" });
-      }
-      prev && prev.addEventListener("click", function () { scrollByCard(-1); });
-      next && next.addEventListener("click", function () { scrollByCard(1); });
     }
   });
 })();
