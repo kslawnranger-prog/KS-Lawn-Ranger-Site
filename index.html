@@ -84,19 +84,21 @@
 .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
 
     /* Facebook reviews showcase */
-    .fb-reviews { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #d1fae5; }
+    .fb-reviews { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #d1fae5; scroll-margin-top: 120px; }
     .fb-badge {
       display: inline-flex; align-items: center; gap: .55rem;
       background: var(--maroon); color: #fff; border-radius: 9999px;
       padding: .65rem 1.05rem; font-weight: 700; font-size: .92rem;
-      box-shadow: 0 8px 20px rgba(86,11,22,.18);
+      box-shadow: 0 8px 20px rgba(86,11,22,.18); line-height: 1.25;
     }
     .fb-badge:hover { background: var(--maroon-dark); }
     .fb-badge svg { width: 18px; height: 18px; flex: none; }
+    .fb-badge-copy { display: inline; }
+    .fb-badge-copy span + span::before { content: " "; }
     .fb-review-grid {
       display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch; padding: .15rem .15rem .85rem;
-      scrollbar-width: thin;
+      scrollbar-width: thin; align-items: stretch;
     }
     .fb-review-card {
       flex: 0 0 min(86vw, 340px); scroll-snap-align: start;
@@ -128,6 +130,18 @@
       background: #fff; color: var(--maroon); font-size: 1.1rem; cursor: pointer;
     }
     .fb-nav button:hover { background: #f8eef0; }
+    @media (max-width: 767px) {
+      .fb-badge {
+        width: 100%; justify-content: center; text-align: center;
+        border-radius: 1rem; padding: .85rem 1rem; font-size: .92rem;
+      }
+      .fb-badge-copy { display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+      .fb-badge-copy span + span::before { content: none; }
+      .fb-review-grid { align-items: flex-start; }
+      .fb-reviews { padding-bottom: 2rem; }
+      .fb-nav { margin: .85rem 0 1.5rem; }
+      #reviews { padding-bottom: 7.5rem; }
+    }
     @media (min-width: 768px) {
       .fb-review-grid {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -669,7 +683,7 @@ Snow Removal &amp; Ice Management Serving Manhattan, KS &amp; Surrounding Areas
           </div>
           <a href="https://www.facebook.com/people/KS-Lawn-Ranger-LLC/100087709729478/?sk=reviews" target="_blank" rel="noopener noreferrer" class="fb-badge self-start">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.84c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg>
-            100% Recommend on Facebook (7 Reviews)
+            <span class="fb-badge-copy"><span>100% Recommend on Facebook</span> <span>(7 Reviews)</span></span>
           </a>
         </div>
 
